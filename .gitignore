@@ -1,0 +1,15 @@
+# Windows system files
+NTUSER.DAT*
+*.TM.blf
+*.regtrans-ms
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.user
