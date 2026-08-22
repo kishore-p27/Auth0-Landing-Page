@@ -20,12 +20,7 @@ export function Card({
   );
 }
 
-export type BadgeTone =
-  | "neutral"
-  | "accent"
-  | "success"
-  | "danger"
-  | "warn";
+export type BadgeTone = "neutral" | "accent" | "success" | "danger" | "warn";
 
 const BADGE_TONES: Record<BadgeTone, string> = {
   neutral: "bg-surface-2 text-muted border-border",

@@ -71,7 +71,8 @@ export const CLAIM_DESCRIPTIONS: Readonly<Record<string, string>> = {
   iat: "Issued at — when the token was created.",
   nbf: "Not before — the token is invalid until this moment.",
   sid: "Session ID — identifies the login session, useful for correlating logout across apps.",
-  nonce: "Nonce — binds the token to your original request, preventing replay attacks.",
+  nonce:
+    "Nonce — binds the token to your original request, preventing replay attacks.",
   name: "The user's display name.",
   email: "The user's email address.",
   email_verified:

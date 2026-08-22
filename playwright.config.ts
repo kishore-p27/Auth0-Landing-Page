@@ -39,8 +39,7 @@ export default defineConfig({
       // A production build refuses to start on the development secret — that
       // guard is deliberate and is itself worth keeping. Supply a throwaway
       // one for the test run.
-      AUTH_SECRET:
-        "e2e-only-secret-not-used-anywhere-else-0123456789abcdef",
+      AUTH_SECRET: "e2e-only-secret-not-used-anywhere-else-0123456789abcdef",
       AUTH_MODE: "mock",
       APP_BASE_URL: baseURL,
     },

@@ -4,11 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Badge, Card } from "@/components/ui/primitives";
-import {
-  decodeJwt,
-  describeClaim,
-  TIMESTAMP_CLAIMS,
-} from "@/lib/jwt/decode";
+import { decodeJwt, describeClaim, TIMESTAMP_CLAIMS } from "@/lib/jwt/decode";
 import { cn, formatDuration, formatTimestamp } from "@/lib/utils";
 
 type Tab = "decoded" | "raw";
@@ -142,8 +138,8 @@ export function TokenInspector({ initialToken }: { initialToken: string }) {
 
         {!decoded ? (
           <div className="text-muted flex flex-1 items-center justify-center p-8 text-center text-sm">
-            That does not parse as a JWT. A JWT has exactly three
-            dot-separated segments.
+            That does not parse as a JWT. A JWT has exactly three dot-separated
+            segments.
           </div>
         ) : tab === "raw" ? (
           <pre className="text-muted flex-1 overflow-auto p-4 font-mono text-xs leading-relaxed">

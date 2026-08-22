@@ -34,7 +34,10 @@ export default async function ConsoleLayout({
             <Logo />
           </Link>
 
-          <nav aria-label="Console" className="hidden items-center gap-1 sm:flex">
+          <nav
+            aria-label="Console"
+            className="hidden items-center gap-1 sm:flex"
+          >
             {NAV.map((item) => (
               <Link
                 key={item.href}

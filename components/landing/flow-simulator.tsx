@@ -274,9 +274,7 @@ function Arrow({
           <span
             className={cn(
               "h-0 w-0 border-y-[4px] border-y-transparent transition-colors duration-300",
-              pointsRight
-                ? "border-l-[6px]"
-                : "border-r-[6px]",
+              pointsRight ? "border-l-[6px]" : "border-r-[6px]",
               isActive
                 ? pointsRight
                   ? "border-l-accent"
@@ -289,11 +287,7 @@ function Arrow({
           <span
             className={cn(
               "bg-surface absolute left-1/2 -translate-x-1/2 -translate-y-[9px] px-1.5 font-mono text-[0.6875rem] whitespace-nowrap transition-colors duration-300",
-              isActive
-                ? "text-accent"
-                : isPast
-                  ? "text-muted"
-                  : "text-subtle",
+              isActive ? "text-accent" : isPast ? "text-muted" : "text-subtle",
             )}
           >
             {label}

@@ -31,8 +31,14 @@ export default async function ConsoleOverview() {
       {usage ? (
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
-            { label: "Active users", value: usage.activeUsers.toLocaleString() },
-            { label: "Logins today", value: usage.loginsToday.toLocaleString() },
+            {
+              label: "Active users",
+              value: usage.activeUsers.toLocaleString(),
+            },
+            {
+              label: "Logins today",
+              value: usage.loginsToday.toLocaleString(),
+            },
             { label: "MFA adoption", value: `${usage.mfaAdoption}%` },
             { label: "Failed logins", value: usage.failedLogins.toString() },
           ].map((stat) => (
@@ -91,7 +97,9 @@ export default async function ConsoleOverview() {
                     </td>
                     <td className="px-4 py-2.5 text-right">
                       <Badge
-                        tone={event.outcome === "success" ? "success" : "danger"}
+                        tone={
+                          event.outcome === "success" ? "success" : "danger"
+                        }
                       >
                         {event.outcome}
                       </Badge>

@@ -19,7 +19,10 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  const returnTo = safeReturnTo(request.nextUrl.searchParams.get("returnTo"), "/");
+  const returnTo = safeReturnTo(
+    request.nextUrl.searchParams.get("returnTo"),
+    "/",
+  );
   const response = NextResponse.redirect(new URL(returnTo, request.nextUrl));
 
   response.cookies.set({

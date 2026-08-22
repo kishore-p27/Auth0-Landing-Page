@@ -4,11 +4,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant =
-  | "primary"
-  | "secondary"
-  | "ghost"
-  | "danger"
-  | "outline";
+  "primary" | "secondary" | "ghost" | "danger" | "outline";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const BASE =
@@ -16,8 +12,7 @@ const BASE =
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: "bg-accent text-accent-fg hover:bg-accent-hover shadow-card",
-  secondary:
-    "bg-surface-2 text-text hover:bg-surface-3 border border-border",
+  secondary: "bg-surface-2 text-text hover:bg-surface-3 border border-border",
   outline: "border border-border-strong text-text hover:bg-surface-2",
   ghost: "text-muted hover:text-text hover:bg-surface-2",
   danger: "bg-danger text-white hover:opacity-90",
@@ -29,7 +24,11 @@ const SIZES: Record<ButtonSize, string> = {
   lg: "h-12 px-6 text-base",
 };
 
-function classesFor(variant: ButtonVariant, size: ButtonSize, className?: string) {
+function classesFor(
+  variant: ButtonVariant,
+  size: ButtonSize,
+  className?: string,
+) {
   return cn(BASE, VARIANTS[variant], SIZES[size], className);
 }
 

@@ -17,14 +17,15 @@ test.describe("unauthenticated visitor", () => {
     const cookie = (await context.cookies()).find(
       (c) => c.name === "gh_session",
     );
-    expect(cookie, "no session may be issued by the gate itself").toBeUndefined();
+    expect(
+      cookie,
+      "no session may be issued by the gate itself",
+    ).toBeUndefined();
   });
 
   test("sees a sign-in affordance on the landing page", async ({ page }) => {
     await page.goto("/");
-    await expect(
-      page.getByRole("link", { name: /sign in/i }),
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /sign in/i })).toBeVisible();
   });
 
   test("is refused by the protected API", async ({ request }) => {

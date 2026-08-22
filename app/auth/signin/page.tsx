@@ -98,8 +98,8 @@ export default async function SignInPage({
 
           <div className="border-border bg-surface-2 border-t px-6 py-3">
             <p className="text-subtle text-center text-xs">
-              Returning to{" "}
-              <code className="font-mono">{returnTo}</code> after sign-in
+              Returning to <code className="font-mono">{returnTo}</code> after
+              sign-in
             </p>
           </div>
         </Card>

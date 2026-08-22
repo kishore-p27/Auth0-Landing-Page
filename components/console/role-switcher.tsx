@@ -45,11 +45,7 @@ export function RoleSwitcher({ roles }: { roles: readonly Role[] }) {
               disabled={pending}
               aria-pressed={held}
               onClick={() =>
-                apply(
-                  held
-                    ? roles.filter((r) => r !== role)
-                    : [...roles, role],
-                )
+                apply(held ? roles.filter((r) => r !== role) : [...roles, role])
               }
               className={cn(
                 "rounded-md border px-2 py-1 font-mono text-xs capitalize transition-colors disabled:opacity-50",

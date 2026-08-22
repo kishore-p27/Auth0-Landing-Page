@@ -34,7 +34,9 @@ export interface DemoIdentity {
   roles: readonly Role[];
 }
 
-export async function signSessionToken(identity: DemoIdentity): Promise<string> {
+export async function signSessionToken(
+  identity: DemoIdentity,
+): Promise<string> {
   const jwt = new SignJWT({
     name: identity.name,
     email: identity.email,
@@ -99,9 +101,7 @@ export async function verifySessionToken(
       ...(typeof payload.picture === "string"
         ? { picture: payload.picture }
         : {}),
-      ...(typeof payload.org_id === "string"
-        ? { org_id: payload.org_id }
-        : {}),
+      ...(typeof payload.org_id === "string" ? { org_id: payload.org_id } : {}),
       roles,
       exp: payload.exp,
       iat: payload.iat,

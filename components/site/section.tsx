@@ -27,7 +27,9 @@ export function Section({
       className={cn("scroll-mt-20 py-16 sm:py-20", className)}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className={cn("mb-10", align === "center" && "flex justify-center")}>
+        <div
+          className={cn("mb-10", align === "center" && "flex justify-center")}
+        >
           <SectionHeading
             {...(eyebrow ? { eyebrow } : {})}
             title={title}

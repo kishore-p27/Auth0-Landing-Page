@@ -50,9 +50,7 @@ export class Auth0AuthProvider implements AuthProvider {
         name: typeof user.name === "string" ? user.name : "",
         email: typeof user.email === "string" ? user.email : "",
         emailVerified: user.email_verified === true,
-        ...(typeof user.picture === "string"
-          ? { picture: user.picture }
-          : {}),
+        ...(typeof user.picture === "string" ? { picture: user.picture } : {}),
         ...(orgId ? { org_id: orgId } : {}),
         [ROLES_CLAIM]: roles,
       },

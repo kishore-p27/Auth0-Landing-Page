@@ -38,7 +38,9 @@ export async function GET(request: NextRequest) {
 
   const requestedRoles = params
     .getAll("role")
-    .filter((role): role is Role => (ROLES as readonly string[]).includes(role));
+    .filter((role): role is Role =>
+      (ROLES as readonly string[]).includes(role),
+    );
   const roles = requestedRoles.length > 0 ? requestedRoles : DEFAULT_ROLES;
 
   const token = await signSessionToken({

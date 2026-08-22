@@ -87,9 +87,7 @@ test.describe("keyboard operation", () => {
   }) => {
     await page.goto("/");
 
-    const owner = page
-      .getByRole("button", { name: /owner/i })
-      .first();
+    const owner = page.getByRole("button", { name: /owner/i }).first();
     await expect(owner).toHaveAttribute("aria-pressed", "false");
     await owner.click();
     await expect(owner).toHaveAttribute("aria-pressed", "true");
