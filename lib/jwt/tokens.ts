@@ -2,7 +2,7 @@ import "server-only";
 
 import { SignJWT, jwtVerify } from "jose";
 
-import { env } from "@/lib/env";
+import { assertRuntimeConfig, env } from "@/lib/env";
 import { ROLES_CLAIM, type Organization, type Role } from "@/lib/auth/types";
 
 /**
@@ -22,6 +22,9 @@ const AUDIENCE = "gatehouse-console";
 export const SESSION_TTL_SECONDS = 60 * 60;
 
 function secretKey(): Uint8Array {
+  // Checked here as well as in the proxy: this is the actual moment of danger,
+  // where a publicly-known key would be used to mint or trust a session.
+  assertRuntimeConfig();
   return new TextEncoder().encode(env.AUTH_SECRET);
 }
 

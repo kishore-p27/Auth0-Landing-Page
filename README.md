@@ -111,15 +111,15 @@ something remembered at each call site.
 
 ## Security decisions worth pointing at
 
-| Decision                                 | Why                                                                                                                                               |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Session in an `httpOnly` cookie          | Script cannot read it, so an XSS payload cannot exfiltrate it. This is why tokens do not belong in `localStorage`.                                |
-| Every token verified server-side         | `verifySessionToken` checks signature, issuer, audience and expiry on every read. The client's copy is never trusted.                             |
-| Authorization enforced in route handlers | Hidden buttons are courtesy. Anyone can call the endpoint directly, so the check lives where it cannot be bypassed.                               |
-| `returnTo` validated before redirecting  | Reflecting a caller-supplied URL into `Location` is an open redirect; only same-site paths are accepted.                                          |
-| Namespaced custom claims                 | Auth0 silently drops unnamespaced ones — a failure mode that is invisible until roles mysteriously vanish.                                        |
-| Role mutation refused outside mock mode  | Letting a client choose its own roles is privilege escalation. It exists only so the demo can be felt, and cannot survive into a real deployment. |
-| Production refuses the dev secret        | The build fails rather than shipping a signing key that is public in this repository.                                                             |
+| Decision                                 | Why                                                                                                                                                                                                                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Session in an `httpOnly` cookie          | Script cannot read it, so an XSS payload cannot exfiltrate it. This is why tokens do not belong in `localStorage`.                                                                                                                                                       |
+| Every token verified server-side         | `verifySessionToken` checks signature, issuer, audience and expiry on every read. The client's copy is never trusted.                                                                                                                                                    |
+| Authorization enforced in route handlers | Hidden buttons are courtesy. Anyone can call the endpoint directly, so the check lives where it cannot be bypassed.                                                                                                                                                      |
+| `returnTo` validated before redirecting  | Reflecting a caller-supplied URL into `Location` is an open redirect; only same-site paths are accepted.                                                                                                                                                                 |
+| Namespaced custom claims                 | Auth0 silently drops unnamespaced ones — a failure mode that is invisible until roles mysteriously vanish.                                                                                                                                                               |
+| Role mutation refused outside mock mode  | Letting a client choose its own roles is privilege escalation. It exists only so the demo can be felt, and cannot survive into a real deployment.                                                                                                                        |
+| Production refuses the dev secret        | A production server will not answer a request while still using the signing key published in this repository — anyone could forge a session with it. Checked at request time, not build time: secrets belong to the deployment, so the bundle still builds without them. |
 
 ---
 
@@ -133,10 +133,11 @@ npm run typecheck && npm run lint && npm run test
 npm run test:e2e
 ```
 
-52 tests in total.
+62 tests in total.
 
-- **Unit (Vitest)** — permission algebra, `returnTo` sanitisation, JWT decoding, and PKCE
-  checked against an independent SHA-256 implementation rather than against itself.
+- **Unit (Vitest)** — permission algebra, `returnTo` sanitisation, JWT decoding, environment
+  validation, and PKCE checked against an independent SHA-256 implementation rather than
+  against itself.
 - **End-to-end (Playwright)** — the full journey, plus authorization asserted through the
   _server's_ responses, plus tenant isolation verified by proving no record crosses the
   boundary.

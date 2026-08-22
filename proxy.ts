@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { assertRuntimeConfig } from "@/lib/env";
+
 /**
  * Next.js 16 renamed `middleware.ts` to `proxy.ts` and the exported function
  * from `middleware` to `proxy`. Using the old names on 16 silently does
@@ -15,6 +17,10 @@ import { NextResponse, type NextRequest } from "next/server";
  * mounted — it is what serves /auth/login, /auth/logout and /auth/callback.
  */
 export async function proxy(request: NextRequest) {
+  // Request time, never build time — so an unsafe deployment fails on its very
+  // first request rather than silently serving forgeable sessions.
+  assertRuntimeConfig();
+
   const headers = new Headers(request.headers);
   headers.set(
     PATHNAME_HEADER,

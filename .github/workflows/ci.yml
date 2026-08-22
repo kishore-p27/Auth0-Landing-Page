@@ -37,6 +37,13 @@ jobs:
       - name: Unit tests
         run: npm run test
 
+      # Deliberately runs with no secrets in the environment. Building the
+      # bundle must never require deployment configuration — a regression here
+      # means the project cannot be built from a clean clone. The E2E job does
+      # supply a secret (it starts a real server), so it cannot catch this.
+      - name: Build without any secrets
+        run: npm run build
+
   e2e:
     name: End-to-end and accessibility
     runs-on: ubuntu-latest

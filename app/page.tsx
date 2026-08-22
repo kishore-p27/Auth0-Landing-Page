@@ -8,6 +8,16 @@ import { Section } from "@/components/site/section";
 import { DEFAULT_ORG_ID, DEMO_USER, findOrg } from "@/lib/demo/data";
 import { signSessionToken } from "@/lib/jwt/tokens";
 
+/**
+ * Rendered per request, not prerendered.
+ *
+ * Two reasons, both real: the header reflects the caller's session, and the
+ * inspector must show a token signed *now*. A prerendered page would bake one
+ * token into the HTML at build time, so every visitor would share it and its
+ * expiry countdown would already have run out before the page was ever served.
+ */
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   // Signed on the server so the inspector below is decoding a genuine token
   // rather than a hard-coded string that merely looks like one.
