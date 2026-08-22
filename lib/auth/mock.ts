@@ -56,13 +56,22 @@ export class MockAuthProvider implements AuthProvider {
     };
   }
 
+  /**
+   * Points at the local interstitial rather than straight at the route that
+   * issues the cookie.
+   *
+   * This mirrors what really happens: the app hands the visitor off to a login
+   * page it does not control, and nothing is granted until they act. Sending
+   * them directly to `/auth/login` would sign them in the instant they touched
+   * a protected URL, which would make the guard look like it was not there.
+   */
   loginUrl(options: LoginOptions = {}): string {
     const params = new URLSearchParams();
     if (options.returnTo) params.set("returnTo", options.returnTo);
     if (options.organization) params.set("organization", options.organization);
     if (options.screenHint) params.set("screen_hint", options.screenHint);
     const query = params.toString();
-    return `/auth/login${query ? `?${query}` : ""}`;
+    return `/auth/signin${query ? `?${query}` : ""}`;
   }
 
   logoutUrl(options: LogoutOptions = {}): string {

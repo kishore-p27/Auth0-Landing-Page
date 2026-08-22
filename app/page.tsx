@@ -1,5 +1,6 @@
 import { FlowSimulator } from "@/components/landing/flow-simulator";
 import { Hero } from "@/components/landing/hero";
+import { RbacSandbox } from "@/components/landing/rbac-sandbox";
 import { TokenInspector } from "@/components/landing/token-inspector";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
@@ -40,6 +41,15 @@ export default async function Home() {
           description="A token is not an opaque secret — it is signed, not encrypted, and anyone holding it can read every claim inside. This one was signed by this server a moment ago."
         >
           <TokenInspector initialToken={sampleToken} />
+        </Section>
+
+        <Section
+          id="rbac"
+          eyebrow="Access control"
+          title="Roles decide, the server enforces"
+          description="Authentication answers who you are. Authorization answers what you may do — and it is the half that actually gets breached. Hold some roles below and watch the answers change."
+        >
+          <RbacSandbox />
         </Section>
       </main>
       <SiteFooter />

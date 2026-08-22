@@ -1,9 +1,25 @@
 import "server-only";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+
+import { PATHNAME_HEADER } from "@/proxy";
 
 import { auth } from "./index";
 import type { Organization, Permission, Session } from "./types";
+
+/**
+ * The path the visitor actually asked for, stamped on by `proxy.ts`.
+ *
+ * A layout and the page nested inside it both call `requireSession`, and the
+ * layout runs first. Reading the real request path here means the deepest link
+ * survives the round trip through sign-in, rather than being replaced by
+ * whatever the outermost guard happened to hardcode.
+ */
+async function requestedPath(): Promise<string | undefined> {
+  const store = await headers();
+  return store.get(PATHNAME_HEADER) ?? undefined;
+}
 
 /**
  * Server-side authorization. These are the only sanctioned way to gate a
@@ -22,11 +38,15 @@ export class ForbiddenError extends Error {
   }
 }
 
-/** Returns the session, or redirects to login preserving where the user was headed. */
+/**
+ * Returns the session, or redirects to sign-in preserving where the user was
+ * headed. `returnTo` is only a fallback — the live request path wins.
+ */
 export async function requireSession(returnTo?: string): Promise<Session> {
   const session = await auth.getSession();
   if (!session) {
-    redirect(auth.loginUrl(returnTo ? { returnTo } : {}));
+    const destination = (await requestedPath()) ?? returnTo;
+    redirect(auth.loginUrl(destination ? { returnTo: destination } : {}));
   }
   return session;
 }

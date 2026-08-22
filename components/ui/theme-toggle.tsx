@@ -1,47 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
+import {
+  getThemeServerSnapshot,
+  getThemeSnapshot,
+  setTheme,
+  subscribeToTheme,
+} from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-type Theme = "light" | "dark";
-
-const STORAGE_KEY = "gatehouse-theme";
-
-function systemTheme(): Theme {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
 export function ThemeToggle({ className }: { className?: string }) {
-  // Starts null so the first render matches the server, then resolves on mount.
-  const [theme, setTheme] = useState<Theme | null>(null);
-
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    setTheme(stored === "light" || stored === "dark" ? stored : systemTheme());
-  }, []);
-
-  function toggle() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem(STORAGE_KEY, next);
-  }
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot,
+  );
 
   const isDark = theme === "dark";
 
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
         "text-muted hover:text-text hover:bg-surface-2 inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors",
         className,
       )}
-      // The control's purpose is "switch theme", so the label describes the
-      // action rather than the current state.
+      // The control's purpose is "switch theme", so the label names the action
+      // rather than the current state.
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
       {theme === null ? (

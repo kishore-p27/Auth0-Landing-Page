@@ -158,19 +158,26 @@ export function TokenInspector({ initialToken }: { initialToken: string }) {
         ) : (
           <div className="flex-1 overflow-auto">
             <dl className="divide-border divide-y">
+              {/*
+                dt and dd must be direct children of the div wrapping them —
+                an extra nesting level breaks the term/definition association
+                that screen readers rely on. A term may have several
+                definitions, so the explanation is a second dd rather than a p.
+              */}
               {Object.entries(decoded.payload).map(([claim, value]) => (
-                <div key={claim} className="px-4 py-3">
-                  <div className="flex flex-wrap items-baseline gap-2">
-                    <dt className="text-accent font-mono text-xs font-semibold">
-                      {claim}
-                    </dt>
-                    <dd className="text-text font-mono text-xs break-all">
-                      {formatClaimValue(claim, value)}
-                    </dd>
-                  </div>
-                  <p className="text-subtle mt-1 text-xs leading-relaxed">
+                <div
+                  key={claim}
+                  className="flex flex-wrap items-baseline gap-x-2 px-4 py-3"
+                >
+                  <dt className="text-accent font-mono text-xs font-semibold">
+                    {claim}
+                  </dt>
+                  <dd className="text-text font-mono text-xs break-all">
+                    {formatClaimValue(claim, value)}
+                  </dd>
+                  <dd className="text-subtle mt-1 w-full text-xs leading-relaxed">
                     {describeClaim(claim)}
-                  </p>
+                  </dd>
                 </div>
               ))}
             </dl>

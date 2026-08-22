@@ -9,7 +9,6 @@
  */
 
 // Control characters can be used to smuggle content into headers.
-// eslint-disable-next-line no-control-regex
 const CONTROL_CHARS = /[\x00-\x1f\x7f]/;
 
 export function safeReturnTo(

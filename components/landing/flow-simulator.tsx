@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,10 @@ export function FlowSimulator() {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Someone who has asked the OS for reduced motion should get the content,
+  // not a cross-fade. The panel still swaps — it just does so instantly.
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     void createPkcePair().then(setPkce);
@@ -114,14 +118,7 @@ export function FlowSimulator() {
                   setActive(index);
                 }}
                 aria-current={index === active ? "step" : undefined}
-                className={cn(
-                  "group block w-full rounded-md py-1.5 transition-opacity",
-                  index === active
-                    ? "opacity-100"
-                    : index < active
-                      ? "opacity-70 hover:opacity-100"
-                      : "opacity-30 hover:opacity-60",
-                )}
+                className="group block w-full rounded-md py-1.5"
               >
                 <span className="sr-only">
                   Step {index + 1}: {flowStep.title}
@@ -131,6 +128,7 @@ export function FlowSimulator() {
                   to={flowStep.to}
                   label={flowStep.label}
                   isActive={index === active}
+                  isPast={index < active}
                 />
               </button>
             </li>
@@ -189,10 +187,10 @@ export function FlowSimulator() {
         <AnimatePresence mode="wait">
           <motion.div
             key={step.id}
-            initial={{ opacity: 0, y: 8 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
+            exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            transition={{ duration: reduceMotion ? 0 : 0.2 }}
             className="flex h-full flex-col"
           >
             <div className="border-border border-b px-5 py-4">
@@ -226,17 +224,23 @@ export function FlowSimulator() {
 /**
  * Draws the arrow for one hop. The line spans the columns between the two
  * actors, with the arrowhead on the destination side.
+ *
+ * De-emphasis is done with colour tokens rather than opacity. Fading text to
+ * 30% produced a 1.58:1 contrast ratio — visually "subtle", but genuinely
+ * unreadable for anyone with low vision, and a real WCAG failure.
  */
 function Arrow({
   from,
   to,
   label,
   isActive,
+  isPast,
 }: {
   from: number;
   to: number;
   label: string;
   isActive: boolean;
+  isPast: boolean;
 }) {
   const start = Math.min(from, to);
   const span = Math.abs(to - from);
@@ -260,7 +264,11 @@ function Arrow({
           <span
             className={cn(
               "h-px flex-1 transition-colors duration-300",
-              isActive ? "bg-accent" : "bg-border-strong",
+              isActive
+                ? "bg-accent"
+                : isPast
+                  ? "bg-border-strong"
+                  : "bg-border",
             )}
           />
           <span
@@ -281,7 +289,11 @@ function Arrow({
           <span
             className={cn(
               "bg-surface absolute left-1/2 -translate-x-1/2 -translate-y-[9px] px-1.5 font-mono text-[0.6875rem] whitespace-nowrap transition-colors duration-300",
-              isActive ? "text-accent" : "text-subtle",
+              isActive
+                ? "text-accent"
+                : isPast
+                  ? "text-muted"
+                  : "text-subtle",
             )}
           >
             {label}
