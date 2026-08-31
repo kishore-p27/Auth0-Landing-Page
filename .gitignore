@@ -51,7 +51,8 @@ Desktop.ini
 *~
 
 # Editor and agent tooling
-.cursor/
+.cursor/*
+!.cursor/environment.json
 .claude/
 AGENTS.md
 CLAUDE.md
